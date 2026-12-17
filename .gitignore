@@ -18,6 +18,10 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
+
+# données locales (volume Postgres en docker compose)
+/data/
 
 # vercel
 .vercel

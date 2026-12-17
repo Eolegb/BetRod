@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+build
+.git
+.github
+.vercel
+data
+deploy
+*.md
+.env*
+!.env.example
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,30 @@
+# Bloc Caddy pour BetRod — à ajouter dans /etc/caddy/Caddyfile
+# puis : sudo systemctl reload caddy
+#
+# Comme les autres sites du serveur, on bind l'adresse LAN pour ne pas entrer
+# en conflit avec Tailscale (443).
+
+betrod.xyz, www.betrod.xyz {
+	bind 192.168.1.21
+
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3005 {
+		header_up X-Forwarded-Proto https
+	}
+
+	log {
+		output file /var/log/caddy/betrod-access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+		format json
+	}
+}
